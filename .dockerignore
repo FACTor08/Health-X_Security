@@ -1,0 +1,4 @@
+**/private*.pem
+.git/
+target/
+.idea/
