@@ -49,7 +49,9 @@ public class Encoders {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/auth/sign_up", "/auth/doc/sign_up", "/auth/login").permitAll()
+                        .requestMatchers("/auth/sign_up", "/auth/doc/sign_up", "/auth/login", "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
                 .build();
